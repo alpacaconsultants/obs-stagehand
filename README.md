@@ -67,7 +67,8 @@ Now change scenes, in OBS or with **Show**. The camera goes to the shot by itsel
 - [The full manual](stagehand_app/README.md): the safe zone, the teleprompter, a controller, changing the camera.
 - [With a real head](stagehand_app/REAL-HEAD.md): a careful first run.
 - [A zoom plugin for your own camera](examples/zoom_plugins/template.py).
-- With an AI agent, once you're set up: ask it to write a teleprompter script, make a scene or change to one. It should read [AGENTS.md](AGENTS.md) first.
+- **With an AI agent, once you're set up:** Stagehand comes with a [skill for Claude Code](.claude/skills/stagehand/SKILL.md). Open Claude Code in this
+  folder and ask it to write a teleprompter script, make a scene or change to one. Other agents should read [AGENTS.md](AGENTS.md) first.
 
 No hardware? Run `./stagehand start --sim`.
 

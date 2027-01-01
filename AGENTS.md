@@ -1,6 +1,6 @@
 # Stagehand (OBS Stagehand): notes for coding agents
 
-One camera that looks like three: change the scene in OBS, and a pan and tilt head (two edelkrone HeadONEs) and the zoom go to that scene's
+An automatic camera crew for OBS and edelkrone: change the scene in OBS, and a pan and tilt head (two edelkrone HeadONEs) and the zoom go to that scene's
 shot. A cover in OBS hides the way. `./stagehand` is the command, `README.md` the start, `stagehand_app/README.md` the manual,
 `stagehand_app/REAL-HEAD.md` the first run with a real head. macOS only.
 
