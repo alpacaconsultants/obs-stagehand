@@ -7,7 +7,7 @@ from pathlib import Path
 from app_base.rig import Rig
 from app_base.simlens import SimLens
 from app_base.simlink import SIM_ZOOM
-from smart_tracker.zoom import PluginInfo
+from shared.zoom import PluginInfo
 
 from . import simradio
 from .response import Safe

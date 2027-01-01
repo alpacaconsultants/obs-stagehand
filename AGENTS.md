@@ -45,7 +45,7 @@ write one JSON file into `teleprompter/` and check it with `./stagehand check FI
 | `stagehand_app/headcheck.py` | the check with a real head, for a person beside it |
 | `stagehand_app/simroom.py`, `simradio.py`, `simrig.py` | the simulated room; the simulated radio under the real SDK; the rig for the tests |
 | `app_base/` | the base: heads and driving (`rig.py`), the page's server (`server.py`), start / status / stop (`cli.py`), the simulated room |
-| `smart_tracker/` | shared code of an earlier project: the head driver (`head_plugins/edelkrone.py`), safe zone, stick, zoom plugins, camera inputs, the page's style |
+| `shared/` | shared code of an earlier project: the head driver (`head_plugins/edelkrone.py`), safe zone, stick, zoom plugins, camera inputs, the page's style |
 | `examples/zoom_plugins/` | `template.py`: copy it to add a camera's zoom; its docstring is the contract. `panasonic_fz_esp32_bridge.py`: an example, and what `--sim` zooms with |
 
 Saved here, never committed: `stagehand.json` (OBS's password, the head's addresses), `stagehand-stills/`; with `--sim` their own `-sim` ones.

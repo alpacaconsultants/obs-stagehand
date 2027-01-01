@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
 
-from smart_tracker.safezone import SafeHead
+from shared.safezone import SafeHead
 
 ROOT = Path(__file__).resolve().parent.parent
 

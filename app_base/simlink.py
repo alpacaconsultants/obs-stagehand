@@ -98,7 +98,7 @@ class Room:
         """The Panasonic's own zoom plugin, on the room's lens instead of the relay. Its key stays the plugin's: it is in saved files."""
         from pathlib import Path
 
-        from smart_tracker.zoom import load
+        from shared.zoom import load
         info = load(Path(__file__).resolve().parent.parent / "examples/zoom_plugins/panasonic_fz_esp32_bridge.py")
         sys.modules[info.cls.__module__].URL = self.url
         info.name = SIM_ZOOM

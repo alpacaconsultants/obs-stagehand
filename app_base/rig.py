@@ -1,13 +1,13 @@
 """The heads and cameras of an app, by role ("A", "B", ...): connecting, driving, the range, STOP, and what is saved.
 
 Each role has one HeadONE on its own (pan only) and one camera. The way of every motion:
-    controller / keys / page -> Stick (smart_tracker/stick.py: dead zone, top speed, stops when messages stop)
+    controller / keys / page -> Stick (shared/stick.py: dead zone, top speed, stops when messages stop)
     -> `router` if the app has one and it takes it (an app that moves several heads together)
-    -> SafeHead (smart_tracker/safezone.py: the range) -> the head driver.
+    -> SafeHead (shared/safezone.py: the range) -> the head driver.
 A head that is lost is looked for again by itself; the radio is used for one search or connection at a time.
 
 joined=True: the one role's head is two HeadONEs joined as one pan and tilt head, and its camera has a zoom (a zoom
-plugin, smart_tracker/zoom.py: `zoom`). Its camera is the app's business: none is opened here. So are its limits: `zone_of` says which are
+plugin, shared/zoom.py: `zoom`). Its camera is the app's business: none is opened here. So are its limits: `zone_of` says which are
 in force, and none are made or saved here."""
 from __future__ import annotations
 
@@ -21,10 +21,10 @@ from collections import deque
 from pathlib import Path
 from typing import Callable
 
-from smart_tracker.head import HeadNotFound, Room
-from smart_tracker.heads import find
-from smart_tracker.safezone import SafeHead
-from smart_tracker.stick import KEY_SPEED_DPS, Stick
+from shared.head import HeadNotFound, Room
+from shared.heads import find
+from shared.safezone import SafeHead
+from shared.stick import KEY_SPEED_DPS, Stick
 
 RANGE_DEG = 90.0       # a new head may turn this far each way from where it stood
 RETRY_S = 5.0          # a head that is gone is looked for again this often
@@ -104,7 +104,7 @@ class Rig:
         before it opens (refresh_s, poll_s). safe: what keeps the range."""
         self._safe = safe
         self.roles, self.path, self.sim, self.name, self.joined = roles, Path(path), sim, name, joined
-        self.zoom = None                    # joined: smart_tracker.zoom.ZoomControl
+        self.zoom = None                    # joined: shared.zoom.ZoomControl
         self.zoom_key: str | None = None
         self.zoom_speeds: tuple = ()        # what the plugin says of its lens: ((x per second, rate), ...)
         self.own_zooms: list = []           # zoom plugins (PluginInfo) the app brings; also offered in the simulated room
@@ -485,7 +485,7 @@ class Rig:
 
     # -- the zoom (joined) --
     def _zoom_infos(self) -> list:
-        from smart_tracker import zoom
+        from shared import zoom
         if self.sim is not None:        # never a real lens from the simulated room
             return [self.sim.zoom_plugin(), *self.own_zooms]
         own = {p.key for p in self.own_zooms}
@@ -507,7 +507,7 @@ class Rig:
         return {"ok": True, "msg": "Zoom chosen." if key else "No zoom."}
 
     def _open_zoom(self, key: str | None) -> None:
-        from smart_tracker import zoom
+        from shared import zoom
         old, self.zoom, self.zoom_key, self.zoom_speeds = self.zoom, None, key, ()
         if old is not None:
             old.close()
@@ -535,13 +535,13 @@ class Rig:
         if self.sim is not None:
             return []
         if time.time() - self._devices[0] > 3.0:
-            from smart_tracker.capturecam import list_devices
+            from shared.capturecam import list_devices
             self._devices = (time.time(), list_devices())
         return self._devices[1]
 
     def can_capture(self) -> bool:
         """Cameras plugged into the Mac are read with ffmpeg."""
-        from smart_tracker.capturecam import FFMPEG
+        from shared.capturecam import FFMPEG
         return Path(FFMPEG).is_file()
 
     def use_camera(self, role: str, camera: dict | None) -> dict:
@@ -574,14 +574,14 @@ class Rig:
             return
         log = lambda m: self.say(f"camera {s.role}: {m}")  # noqa: E731
         if camera["kind"] == "phone":
-            from smart_tracker.browsercam import WebCamera
+            from shared.browsercam import WebCamera
             s.cam = WebCamera(None, room_file=self.log_dir / f"{self.name}-phone-{camera.get('slot', 1)}.txt")
             s.cam.say = log
         elif camera["kind"] == "device":
-            from smart_tracker.capturecam import CaptureCamera
+            from shared.capturecam import CaptureCamera
             s.cam = CaptureCamera(camera["name"], log=log)
         else:
-            from smart_tracker.streamcam import StreamCamera
+            from shared.streamcam import StreamCamera
             s.cam = StreamCamera(camera["url"], log=log)
         s.cam.start()
 

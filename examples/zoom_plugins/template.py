@@ -3,10 +3,10 @@
 This file is the one place the plugin contract and its rules are written down. A worked example
 is next to it: panasonic_fz_esp32_bridge.py (a device that takes a speed, behind a bridge).
 
-1. Copy this file into smart_tracker/zoom_plugins/ (make that folder) and rename it. The file
+1. Copy this file into shared/zoom_plugins/ (make that folder) and rename it. The file
    name is the plugin's key ("my_camera.py" -> "my_camera").
 2. Fill in open(), rate(), stop() and status() for your camera.
-3. Check it, no head needed:  .stagehand-env/bin/python -m smart_tracker.zoom my_camera
+3. Check it, no head needed:  .stagehand-env/bin/python -m shared.zoom my_camera
    (it zooms the camera in for a moment)
 4. In the panel, choose the plugin under Zoom control when you add the camera, or in Settings.
 

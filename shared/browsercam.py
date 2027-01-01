@@ -7,7 +7,7 @@ sides swap ONE offer and ONE answer through the tiny HTTP relay on the same
 domain (non-trickle ICE, polling, no WebSockets); after that the video goes
 phone -> laptop directly on the LAN.
 
-Same interface as PhoneCamera (smart_tracker/camera.py FrameSource).
+Same interface as PhoneCamera (shared/camera.py FrameSource).
 
 The phone's zoom: `zoom_report()` and `set_zoom(level)` over the data channel.
 """
@@ -72,7 +72,7 @@ def _rtp_diff(a: int, b: int) -> int:
 #     when the FIRST packet of the NEXT frame arrives (_remove_frame waits for a timestamp change): every frame
 #     waits one frame interval (~33-40 ms at 25-30 fps). The marker bit is set on the last packet of a frame
 #     (H.264: RFC 6184 5.1; VP8: RFC 7741 4.1), so a frame whose packets are all there up to its marker is complete.
-#  2. the H.264 decoder's low_delay flag (as smart_tracker/camera.py's adb path): no output reordering wait. The phone's
+#  2. the H.264 decoder's low_delay flag (as shared/camera.py's adb path): no output reordering wait. The phone's
 #     WebRTC H.264 has no B-frames, so this should change nothing; it is a guard.
 #  3. the newest decoded frame only: when frames queued up behind a slow step (the event loop stalled), the older
 #     ones are dropped instead of being converted and published one by one (each publish adds the backlog's age).

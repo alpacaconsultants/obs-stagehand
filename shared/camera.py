@@ -46,7 +46,7 @@ def _env_deg(name: str, default: float) -> float:
 
 class FrameSource:
     """Newest-frame buffer + direction correction + stats, shared by
-    PhoneCamera (adb/scrcpy) and WebCamera (phone browser, smart_tracker/browsercam.py).
+    PhoneCamera (adb/scrcpy) and WebCamera (phone browser, shared/browsercam.py).
     The interface the controller / calibration use: start, close, latest,
     wait_next, fps_measured, flip (+ stats, view), w / h.
 

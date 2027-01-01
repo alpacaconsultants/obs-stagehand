@@ -2,7 +2,7 @@
 
 A zoom plugin is one Python file with a `class Zoom` (rate, stop, status; optional open, close).
 The contract and its rules are written in one place: examples/zoom_plugins/template.py. Installed
-plugins live in `smart_tracker/zoom_plugins/` (moved with SMART_TRACKER_PLUGINS, for tests). The phone's zoom is
+plugins live in `shared/zoom_plugins/` (moved with SMART_TRACKER_PLUGINS, for tests). The phone's zoom is
 the app's own (stagehand_app/phone.py).
 
 `ZoomControl` owns the plugin: every call to it happens on its one thread, never on the
@@ -13,7 +13,7 @@ POLL_S into a short (t, x) history, so the follow loop can ask for the zoom at a
 (and the page, via `view()`), and `x_at` returns None, so nothing converts pixels to angles with
 a guessed zoom. The fault clears by itself when a fresh status arrives.
 
-Check a plugin on its own (no head): python -m smart_tracker.zoom <plugin name or path>
+Check a plugin on its own (no head): python -m shared.zoom <plugin name or path>
 """
 
 from __future__ import annotations
@@ -315,7 +315,7 @@ def probe(info: PluginInfo, timeout: float = 2.0) -> tuple[dict | None, str | No
 
 # ---- check command ----------------------------------------------------------------
 #
-#     python -m smart_tracker.zoom <plugin name or path>
+#     python -m shared.zoom <plugin name or path>
 #
 # Loads the plugin, runs it through the real ZoomControl, reads status, zooms in at half speed
 # for PULSE_S, stops, reads status again and says whether direction, readout and stop were as
@@ -395,7 +395,7 @@ def check(target: str) -> bool:
 
 def _main() -> None:
     import argparse
-    ap = argparse.ArgumentParser(prog="python -m smart_tracker.zoom",
+    ap = argparse.ArgumentParser(prog="python -m shared.zoom",
                                  description="Check a zoom plugin: status, a short zoom in, stop, status. No head.")
     ap.add_argument("plugin", help="an installed plugin's name (file name without .py) or a path to a .py file")
     a = ap.parse_args()

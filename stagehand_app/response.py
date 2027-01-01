@@ -11,9 +11,9 @@ import math
 import threading
 import time
 
-from smart_tracker.safezone import SafeHead
+from shared.safezone import SafeHead
 
-# out -> acting, pan and joined tilt; an angle's age on arrival (smart_tracker/head_plugins/edelkrone.py DEAD_S,
+# out -> acting, pan and joined tilt; an angle's age on arrival (shared/head_plugins/edelkrone.py DEAD_S,
 # READING_LATE_S: measured 2026-12-01 and -03)
 DEAD_S, LATE_S = (0.09, 0.17), 0.05
 BRAKE_S = 0.05              # all axes at zero, as a lag: 95 % of the speed is gone after 0.15 s (measured: still in 0.15-0.2 s)

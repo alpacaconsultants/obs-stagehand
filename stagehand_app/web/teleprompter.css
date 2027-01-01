@@ -1,4 +1,4 @@
-/* The teleprompter, on smart_tracker/web/style.css. One line at a time in the middle, its words filling up as they are said; above
+/* The teleprompter, on shared/web/style.css. One line at a time in the middle, its words filling up as they are said; above
    it the camera change that comes, below it the next line. Every row keeps its height, so nothing moves while it is read. */
 :root { --o: #f26925; --dim: #98a1ad; --rail: #2b3038; }
 body { display: flex; flex-direction: column; height: 100dvh; min-width: 240px; background: #08090b; touch-action: manipulation; overflow: hidden;

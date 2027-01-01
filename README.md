@@ -27,8 +27,10 @@ Watch the video: [Stagehand | my automatic camera crew for OBS and edelkrone](ht
 
 ## Start
 
-1. Switch on both HeadONEs, and close the edelkrone app: the head talks to one program at a time.
-2. Download [Stagehand as a zip](https://github.com/alpacaconsultants/obs-stagehand/archive/refs/heads/main.zip) and open it: you get the
+1. Before the first run with a real head, read [With a real head](stagehand_app/REAL-HEAD.md). Then switch on both HeadONEs, and close the
+   edelkrone app: the head talks to one program at a time.
+2. Open OBS and begin in a new, empty scene collection: **Scene Collection > New**.
+3. Download [Stagehand as a zip](https://github.com/alpacaconsultants/obs-stagehand/archive/refs/heads/main.zip) and open it: you get the
    folder `obs-stagehand-main`. (Or `git clone https://github.com/alpacaconsultants/obs-stagehand.git`: then it is `obs-stagehand`.)
    Open Terminal in that folder and run:
 
@@ -36,9 +38,9 @@ Watch the video: [Stagehand | my automatic camera crew for OBS and edelkrone](ht
 
    The first start takes about a minute: it installs what it needs into this folder. If macOS asks whether Terminal may use Bluetooth, or
    whether Python may accept incoming connections, allow it. The panel opens in your browser.
-3. Open OBS. In **Tools > WebSocket Server Settings**, tick **Enable WebSocket server**. If the panel asks for a password, it is
+4. In OBS, under **Tools > WebSocket Server Settings**, tick **Enable WebSocket server**. If the panel asks for a password, it is
    behind **Show Connect Info** in that same window.
-4. Add the panel to OBS: **Docks > Custom Browser Docks**, name `Stagehand`, address `http://127.0.0.1:8797/`, **Apply**.
+5. Add the panel to OBS: **Docks > Custom Browser Docks**, name `Stagehand`, address `http://127.0.0.1:8797/`, **Apply**.
    You can close the browser page now.
 
 Ctrl-C in Terminal ends Stagehand.
@@ -48,11 +50,14 @@ Ctrl-C in Terminal ends Stagehand.
 The panel shows one step at a time.
 
 1. **Add a camera.** Choose **Phone**, scan the code with the phone and tap **Allow**. The phone must be on the same Wi-Fi as the Mac, and both
-   need internet for a moment to find each other.
+   need internet for a moment to find each other. Keep the phone unlocked, with its page open and its screen on.
    For another camera choose **Capture device** or **Stream address**, then the **Zoom control**. Choose None unless you have a plugin for your camera. Then **Connect**.
-2. **Put the phone on the head**, and press **Connect the head**.
+   The panel goes on to the head only when the camera is connected.
+2. **Put the phone on the head**, and press **Connect the head**. If it isn't found, check that both HeadONEs are on, near the Mac, and not connected to
+   the edelkrone app on any phone.
 3. **Can the head hit anything?** **Set it up** if a wall or a cable is near: you drive the head to the four edges it may go to. **No, skip** means no limits.
-4. **Your first scene.** Press **Add phone to "Scene"**, aim with the arrows, press **Save shot for Scene**.
+4. **Your first scene.** Press the **Add** button: it names your camera and the scene you are on in OBS, for example **Add phone to "Scene"**.
+   Then aim with the arrows and press **Save shot for** that scene.
 5. **Now a second scene.** Give it a name, press **Make scene**, aim somewhere else and save that shot too.
 
 Now change scenes, in OBS or with **Show**. The camera goes to the shot by itself.
@@ -66,5 +71,5 @@ Now change scenes, in OBS or with **Show**. The camera goes to the shot by itsel
 
 No hardware? Run `./stagehand start --sim`.
 
-MIT licence, see [LICENSE](LICENSE). The font Inter and three.js come with their own licences. `smart_tracker/` and `app_base/` are shared
+MIT licence, see [LICENSE](LICENSE). The font Inter and three.js come with their own licences. `shared/` and `app_base/` are shared
 code from earlier projects.

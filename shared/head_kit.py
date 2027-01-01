@@ -1,5 +1,5 @@
 """Small helpers a head driver composes: not part of the head interface the app
-talks to (smart_tracker/head.py). A driver picks what fits its head.
+talks to (shared/head.py). A driver picks what fits its head.
 
     Ladder(pan_dps, tilt_dps)   a head with discrete speeds: deg/s -> a stick value on its ladder and back
     DeadReckoning               the angle of a head that reports only at rest: its last rest pose + the speeds since

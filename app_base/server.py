@@ -1,5 +1,5 @@
 """An app's page and its API: a thin view of the rig (rig.py). `build(rig, web, extra)`: web = the app's own folder of
-page files (index.html, ...; the style, the font and the controller code come from smart_tracker/web), extra(app) adds its routes.
+page files (index.html, ...; the style, the font and the controller code come from shared/web), extra(app) adds its routes.
 
 GET /state (rig.state(), plus the app's under "app"), /video/A.mjpg, /qr/A.svg, /devices; POST /stick {head, x | key},
 /stop, /select, /scan, /head, /forget, /swap, /nudge, /range (not joined), /camera."""
@@ -21,7 +21,7 @@ from fastapi.responses import FileResponse, Response, StreamingResponse
 from .rig import Rig
 
 BASE = Path(__file__).resolve().parent / "web"
-TRACKER = Path(__file__).resolve().parent.parent / "smart_tracker" / "web"      # its look, fonts and controller code
+TRACKER = Path(__file__).resolve().parent.parent / "shared" / "web"      # its look, fonts and controller code
 FROM_TRACKER = ("style.css", "pad.js", "fonts/Inter-var.woff2")
 NO_CACHE = {"Cache-Control": "no-store"}
 TYPES = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".woff2": "font/woff2"}

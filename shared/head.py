@@ -1,7 +1,7 @@
 """The head interface: HeadDriver, the class every head driver fills in. The interface
-only: the helpers a driver may compose (speed steps, an estimate, the two kinds of move) are in smart_tracker/head_kit.py.
+only: the helpers a driver may compose (speed steps, an estimate, the two kinds of move) are in shared/head_kit.py.
 
-Drivers are loaded by smart_tracker/heads.py from smart_tracker/head_plugins/. The program speaks to a head only in degrees
+Drivers are loaded by shared/heads.py from shared/head_plugins/. The program speaks to a head only in degrees
 and degrees per second:
 
     joystick(pan, tilt)          a human stick, -1..1 (pan > 0 = camera turns RIGHT, tilt > 0 = UP), re-sent
@@ -56,7 +56,7 @@ class Limits:
     max_step: tuple[float | None, float | None] = (None, None)  # the largest step it does in one move (deg), None = no limit
     # how long the head runs on at its speed after a stop is asked, counted from the time of its newest reading
     # (Where.t): the reading's lateness + the longest wait before a command goes out + dead time + lag (s); the
-    # distance it runs on is this x its speed. Used by the safe zone (smart_tracker/safezone.py) for a head measured
+    # distance it runs on is this x its speed. Used by the safe zone (shared/safezone.py) for a head measured
     # while it moves, to stop or slow it so it comes to rest inside the zone. None = not known: the safe zone
     # judges by the newest reading alone (no allowance for the run-on).
     stop_s: tuple[float | None, float | None] = (None, None)
@@ -212,12 +212,12 @@ class HeadDriver(ABC):
         WATCHDOG_S. Returns at once."""
 
     def stick_scale(self, max_dps: float) -> tuple[float, float]:
-        """For a top speed on the human stick (deg/s; smart_tracker/stick.py asks once per axis's cap and uses that axis):
+        """For a top speed on the human stick (deg/s; shared/stick.py asks once per axis's cap and uses that axis):
         the factor (0..1] per axis that joystick() values are multiplied by, so that full stick puts at most
         max_dps on air (the head's own top where that is lower) and the curve below keeps its shape. Never so low
         that the head's slowest speed is out of reach.
         This default is for continuous speeds (deg/s = stick x the top speed); a head with speed steps answers
-        with the top of the bin of its fastest step not above max_dps (smart_tracker/head_kit.py Ladder.stick_scale)."""
+        with the top of the bin of its fastest step not above max_dps (shared/head_kit.py Ladder.stick_scale)."""
         lim = self.limits
         return tuple(min(1.0, max(max_dps, lim.min_dps[k]) / lim.max_dps[k]) if lim.max_dps[k] > 0 else 1.0
                      for k in (0, 1))
@@ -233,7 +233,7 @@ class HeadDriver(ABC):
         """Turn by this much (deg; pan + = camera right, tilt + = up) and come to rest. Blocks. take_s: aim to
         take about this long. cancel: checked all the time; True ends the move (stopped, done=False). via: the
         head the motion commands go through (the safe zone's wrapper hands itself in), default this one.
-        Whatever the head needs to do it safely is the driver's (smart_tracker/head_kit.py has two ways). Returns what
+        Whatever the head needs to do it safely is the driver's (shared/head_kit.py has two ways). Returns what
         the head says it did."""
 
     @abstractmethod

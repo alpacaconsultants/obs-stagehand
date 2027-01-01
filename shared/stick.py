@@ -34,7 +34,7 @@ arrow keys: drive()), so the driver's own safeties (its fault refusing motion, i
 
 Driver-agnostic: uses joystick(), drive(), stop(), where_now(), wait_rest(), fault only.
 Stagehand uses no settings.json: the defaults, and the stick's top speeds as app_base/rig.py sets them.
-Self-test (fake head, no hardware): python -m smart_tracker.stick
+Self-test (fake head, no hardware): python -m shared.stick
 """
 
 from __future__ import annotations
@@ -374,7 +374,7 @@ class Stick:
                 "max_dps": [self.settings[key] for _, key in STICK_MAX_KEYS]}
 
 
-# -- self-test: python -m smart_tracker.stick ------------------------------------------
+# -- self-test: python -m shared.stick ------------------------------------------
 def _selftest() -> None:
     from .head import Where
     from .head_kit import DeadReckoning

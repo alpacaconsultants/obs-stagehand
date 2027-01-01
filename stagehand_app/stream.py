@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 
 import httpx
 
-from smart_tracker.streamcam import MjpegParser, _boundary
+from shared.streamcam import MjpegParser, _boundary
 
 AGAIN_S = 1.0
 QUIET_S = 5.0               # no picture for this long: connect again

@@ -23,7 +23,7 @@ import httpx
 from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, Response
 
-from smart_tracker.zoom import PluginInfo
+from shared.zoom import PluginInfo
 
 RELAY = "https://headcam.alpacaconsultants.com"
 KEY = "phone_in_obs"            # its zoom, as the rig names it

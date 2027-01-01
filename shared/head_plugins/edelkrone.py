@@ -1,7 +1,7 @@
 """edelkrone head driver: two HeadONE V2 units (one on pan, one on tilt) joined into one pan-tilt layout,
 through the official `edelkrone` SDK (stagehand_app/requirements.txt pins the version).
 
-The contract is smart_tracker/head.py HeadDriver. Facts from the SDK guide
+The contract is shared/head.py HeadDriver. Facts from the SDK guide
 (edelkrone/doc/ inside the package, v0.1.4) this driver relies on:
   - discover() lists the units in range; a connected unit does not advertise. A unit that is held by the
     edelkrone app on a phone refuses connect() (timed_out).
@@ -41,7 +41,7 @@ at once and the program closes this driver and looks for the head again with a n
 with the stored addresses once both units are back. A unit that does not answer a command sets LINK DOWN
 (motion refused) until a fresh reading arrives. Nothing is retried that drives the head.
 
-The head-link log (link_log, smart_tracker/head.py; only where the program sets one): one row
+The head-link log (link_log, shared/head.py; only where the program sets one): one row
 per joystick call (when its speed was handed over, the call's start and length, the result, the speed and the
 stick), per reading (its arrival, pan / tilt, new or a repeat, and what asked for it: through a transport that
 reports its writes (below) the request last written, by the SDK thread that wrote it (REQ_SRC: joy / poll /
@@ -82,8 +82,8 @@ import time
 from collections import deque
 from pathlib import Path
 
-from smart_tracker.head import WATCHDOG_S, Dynamics, Fault, HeadDriver, HeadNotFound, Limits, Moved, Where, never
-from smart_tracker.head_kit import Linear, link_down_fault, lost_fault, measured_move, poll_rest
+from shared.head import WATCHDOG_S, Dynamics, Fault, HeadDriver, HeadNotFound, Limits, Moved, Where, never
+from shared.head_kit import Linear, link_down_fault, lost_fault, measured_move, poll_rest
 
 # -- speeds (see the module docstring) --
 MAX_DPS = 32.0
@@ -101,7 +101,7 @@ POSE_PAN_SIGN, POSE_TILT_SIGN = -1, 1
 # and the watchdog stops the head at most WATCHDOG_S + REFRESH_S after the last joystick() (the head's own
 # auto-stop after 1.5 s without a command stays behind both).
 REFRESH_S = 0.18
-# the safe zone's stopping time (Limits.stop_s, smart_tracker/head.py), per axis (pan, tilt): from the time of the newest
+# the safe zone's stopping time (Limits.stop_s, shared/head.py), per axis (pan, tilt): from the time of the newest
 # reading to the head being still = the reading's lateness (~0.05 s) + the longest wait before a stop goes out
 # behind the call in flight (calls answered in 0.09-0.29 s, 2026-12-03 log) + dead time (0.055-0.07 s pan, 0.14-0.16
 # s tilt when joined) + the stick lag (tau 0.05 s), as measured on the test rig (2026-12-03 reversal tests).
@@ -122,7 +122,7 @@ MEASURE_STICK, MEASURE_MIN_S, MEASURE_SKIP_S = 0.9, 1.0, 0.3
 # expected in that window (slowest stick of the episode x MAX_DPS x STALL_S) is at least STALL_MIN_DEG, so a
 # stick under about 0.003 (0.1 deg/s) never says it falsely
 STALL_S, STALL_EPS_DEG, STALL_MIN_DEG = 1.0, 0.05, 0.1
-# move_by (a turn by an amount): a proportional loop on the measured angle through the joystick (smart_tracker/head_kit.py
+# move_by (a turn by an amount): a proportional loop on the measured angle through the joystick (shared/head_kit.py
 # measured_move), never the SDK's move-to (stored pose slots only; it may not start within about 3 deg of the
 # pose). Speed = MOVE_GAIN x the angle still to go (1/s), clipped to the head's speeds; done within MOVE_TOL_DEG
 # on each axis; a stall (no MOVE_STALL_EPS_DEG of progress in MOVE_STALL_S) stops it, not done. No time limit and

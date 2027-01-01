@@ -1,10 +1,10 @@
-"""Heads: the head driver loader + the check command (the same shape as the zoom loader, smart_tracker/zoom.py).
+"""Heads: the head driver loader + the check command (the same shape as the zoom loader, shared/zoom.py).
 
-A head driver is one Python file with a `class Head(HeadDriver)` (smart_tracker/head.py, the contract). Installed
-drivers live in `smart_tracker/head_plugins/` (moved with SMART_TRACKER_HEADS, for tests). The key is the file name
+A head driver is one Python file with a `class Head(HeadDriver)` (shared/head.py, the contract). Installed
+drivers live in `shared/head_plugins/` (moved with SMART_TRACKER_HEADS, for tests). The key is the file name
 without `.py`.
 
-Check a driver on its own: python -m smart_tracker.heads <name or path>. It opens the head, waits until it says where
+Check a driver on its own: python -m shared.heads <name or path>. It opens the head, waits until it says where
 it is at rest, prints what the driver says about itself (its limits, its room, its fault) and closes it again.
 It never moves the head.
 """
@@ -20,7 +20,7 @@ from pathlib import Path
 from .head import HeadDriver, HeadNotFound
 
 HEAD_DIR = Path(__file__).resolve().parent / "head_plugins"
-# what a driver must write (smart_tracker/head.py HeadDriver's abstract members)
+# what a driver must write (shared/head.py HeadDriver's abstract members)
 REQUIRED = ("limits", "joystick", "drive", "move_by", "stop", "where_now", "last_reported", "wait_rest", "air_rate")
 
 
@@ -54,7 +54,7 @@ def load(path: Path) -> HeadInfo:
         if cls is None:
             return HeadInfo(key, path, None, "no class Head in the file")
         if not (isinstance(cls, type) and issubclass(cls, HeadDriver)):
-            return HeadInfo(key, path, None, "class Head is not a HeadDriver (smart_tracker/head.py)")
+            return HeadInfo(key, path, None, "class Head is not a HeadDriver (shared/head.py)")
         missing = [m for m in REQUIRED if m in getattr(cls, "__abstractmethods__", ())]
         if missing:
             return HeadInfo(key, path, None, f"class Head has no {', '.join(missing)}")
@@ -139,7 +139,7 @@ def check(target: str, wait_s: float = 4.0) -> bool:
 
 def _main() -> None:
     import argparse
-    ap = argparse.ArgumentParser(prog="python -m smart_tracker.heads",
+    ap = argparse.ArgumentParser(prog="python -m shared.heads",
                                  description="Check a head driver: open, pose, what it says about itself, close. "
                                              "Never moves the head.")
     ap.add_argument("head", help="an installed driver's name (file name without .py) or a path to a .py file")

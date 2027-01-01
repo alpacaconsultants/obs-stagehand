@@ -1,4 +1,4 @@
-"""A simulated HeadONE behind the edelkrone SDK's surface: the real head driver (smart_tracker/head_plugins/edelkrone.py)
+"""A simulated HeadONE behind the edelkrone SDK's surface: the real head driver (shared/head_plugins/edelkrone.py)
 runs on it unchanged. `SimSDK(heads)` stands in for the `edelkrone` module: discover(), connect(mac=...).
 
 How it behaves:

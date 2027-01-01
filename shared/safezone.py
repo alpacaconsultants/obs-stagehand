@@ -1,7 +1,7 @@
 """The safe zone: the one place the head's motion is limited.
 
-`SafeHead` is a head driver (smart_tracker/head.py HeadDriver) that holds the open driver and is what every motion
-source is given instead of it: the stick and the arrow keys / on-screen arrows (smart_tracker/stick.py). It forwards every
+`SafeHead` is a head driver (shared/head.py HeadDriver) that holds the open driver and is what every motion
+source is given instead of it: the stick and the arrow keys / on-screen arrows (shared/stick.py). It forwards every
 call of the interface to the driver explicitly (the Decorator pattern); joystick(), drive() and move_by() go through the
 clamp below (move_by hands the driver this wrapper, so the driver's own move commands are clamped too).
 

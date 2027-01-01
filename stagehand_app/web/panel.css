@@ -1,5 +1,5 @@
 /* The panel, step by step: one thing on the screen, its button always at the same place at the bottom. For the width of a
-   dock in OBS (from 260 px), on smart_tracker/web/style.css. */
+   dock in OBS (from 260 px), on shared/web/style.css. */
 body { display: flex; flex-direction: column; min-width: 240px; font-size: 14px; }
 header { flex: none; height: 46px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: var(--s1); }
 header h1 { flex: 1; margin: 0; font-size: 15px; font-weight: 700; color: var(--white); white-space: nowrap; overflow: hidden; }
