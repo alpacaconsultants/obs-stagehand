@@ -10,8 +10,6 @@ The app is called **Stagehand**. It runs on a Mac, beside OBS.
 
 Watch the video: [Stagehand | my automatic camera crew for OBS and edelkrone](https://youtu.be/PS-hAOnVvqY)
 
-Using an AI agent? Have it read [AGENTS.md](AGENTS.md) first: it can set Stagehand up with you, run it without the panel and write your scripts.
-
 ## What you need
 
 - A **Mac** with Bluetooth. It doesn't run on Windows.
@@ -64,6 +62,7 @@ Now change scenes, in OBS or with **Show**. The camera goes to the shot by itsel
 - [The full manual](stagehand_app/README.md): the safe zone, the teleprompter, a controller, changing the camera.
 - [With a real head](stagehand_app/REAL-HEAD.md): a careful first run.
 - [A zoom plugin for your own camera](examples/zoom_plugins/template.py).
+- With an AI agent, once you're set up: ask it to write a teleprompter script, make a scene or change to one. It should read [AGENTS.md](AGENTS.md) first.
 
 No hardware? Run `./stagehand start --sim`.
 
