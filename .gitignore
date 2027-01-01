@@ -1,0 +1,38 @@
+__pycache__/
+.DS_Store
+.env
+.env.*
+!.env.example
+logs/
+
+# Stagehand: its environment, its saved files and every backup of them (they hold OBS's password and the head's addresses),
+# the stills of its shots, recordings
+.venv
+.stagehand-env
+/stagehand*.json*
+/stagehand*.tmp
+/stagehand-stills*/
+*.unreadable.json
+/proof/
+# the same under its old name
+/obs-scenes*.json*
+/obs-scenes*.tmp
+/obs-scenes-stills*/
+.obs-scenes-env
+# the user's own teleprompter scripts
+/teleprompter/*
+!/teleprompter/example.json
+# the user's own zoom plugins and head drivers
+smart_tracker/zoom_plugins/*
+smart_tracker/head_plugins/*
+!smart_tracker/head_plugins/edelkrone.py
+# saved files, environments and downloads of earlier apps that shared this folder: they may hold heads' addresses
+/smart-tracker.json*
+/follow-me*.json
+/head-app*.json
+.follow-me-env
+/third_party/
+/models/
+/.tools/
+/dist/
+*.pt

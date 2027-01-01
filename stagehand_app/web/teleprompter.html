@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Teleprompter</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="teleprompter.css">
+</head>
+<body>
+<header><button id="back" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg></button>
+  <h1 id="title">Teleprompter</h1><div id="cam" hidden><span></span><button data-do="camera" hidden></button></div><button id="stop" class="danger">Stop camera</button></header>
+<main id="page"></main>
+<div id="stage" hidden>
+  <div id="cue"><i></i><span></span><i></i></div>
+  <div id="now"><div id="text"></div></div>
+  <div id="line"><i></i></div>
+  <div id="next"></div>
+</div>
+<footer id="ctl" hidden>
+  <button data-do="back">Back</button><button data-do="play" id="play">Play</button><button data-do="again">Back to start</button>
+  <div class="pair" title="Text size"><button data-size="-1" aria-label="Smaller text">A−</button><button data-size="1" aria-label="Larger text">A+</button></div>
+  <div class="pair" title="Reading speed, words a minute"><button data-speed="-10" aria-label="Slower">−</button><span id="speed"></span><button data-speed="10" aria-label="Faster">+</button></div>
+</footer>
+<div id="foot" hidden><span id="rec"></span><span id="part"></span><div id="prog"><i></i></div><span id="time"></span></div>
+<div id="count" hidden></div>
+<div id="toast" role="status" hidden></div>
+<script src="teleprompter.js"></script>
+</body>
+</html>

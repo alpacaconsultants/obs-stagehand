@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cover</title>
+<style>
+@font-face { font-family: 'Inter'; font-weight: 100 900; font-display: block; src: url(fonts/Inter-var.woff2) format('woff2'); }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #10161e; }
+canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+#t { position: absolute; left: 0; right: 0; bottom: 6.5vh; text-align: center; font-family: Inter, sans-serif; color: #fff; }
+#t small { display: block; font-size: 2.7vh; font-weight: 500; color: #aab2bd; margin-bottom: .4vh; }
+#t b { font-size: 8.4vh; line-height: 1.1; font-weight: 750; letter-spacing: -.02em; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="t"><small>Camera is moving to</small><b id="n"></b></div>
+<script type="module">
+// The animation: a drawn camera on a motorised head. It turns, tilts and zooms as the real one does: the program says where that
+// points now and in the next half second (stagehand_app/drawn.py), this page plays it.
+import { makeRig, T } from './rig3d.js';
+const id = new URLSearchParams(location.search).get('scene');
+const DIST = 2.7, ASK_MS = 100, BLEND_MS = 200;
+const r = new T.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true });
+const scene = new T.Scene(), view = new T.PerspectiveCamera(36, 16 / 9, 0.1, 40);
+scene.background = new T.Color(0x10161e); scene.fog = new T.Fog(0x10161e, 5.5, 10);
+view.position.set(0.42, 1.75, 3.05); view.lookAt(0.0, 0.5, -1.2);
+r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
+scene.add(new T.HemisphereLight(0xffffff, 0x3a4654, 1.7));
+const sun = new T.DirectionalLight(0xffffff, 2.2); sun.position.set(2.2, 4, 3); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -2, right: 2, top: 2, bottom: -2 }); scene.add(sun);
+const floor = new T.Mesh(new T.CircleGeometry(12, 64), new T.MeshStandardMaterial({ color: 0x1a222d, roughness: 1 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const rig = makeRig(); scene.add(rig.root);
+// what the lens sees: a pyramid of light, and the frame of the shot it goes to
+const coneGeo = new T.BufferGeometry(); coneGeo.setAttribute('position', new T.BufferAttribute(new Float32Array(5 * 3), 3));
+coneGeo.setIndex([0, 1, 2, 0, 2, 3, 0, 3, 4, 0, 4, 1]);
+const cone = new T.Mesh(coneGeo, new T.MeshBasicMaterial({ color: 0xff8a45, transparent: true, opacity: 0.17, side: T.DoubleSide, depthWrite: false }));
+const edges = new T.LineSegments(new T.BufferGeometry(), new T.LineBasicMaterial({ color: 0xffa870, transparent: true, opacity: 0.55 }));
+cone.frustumCulled = edges.frustumCulled = false; scene.add(cone, edges);
+const card = new T.Group(); scene.add(card);
+const photo = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ color: 0x2b3644 }));
+const rim = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ color: 0x5b6675 })); rim.position.z = -0.01;
+card.add(rim, photo);
+
+const D = Math.PI / 180;
+const close = x => 1 - 1 / Math.sqrt(Math.max(1, x || 1));                         // 0 (wide) .. 1 (close), for the eye
+const half = x => 21 - 14 * close(x);                                               // half the picture's width, in degrees
+let to = null, path = [], step = 1, t0 = 0, off = [0, 0, 0], still = '', fresh = true, asking = false;
+function dir(p, t) { return new T.Vector3(Math.sin(p * D) * Math.cos(t * D), Math.sin(t * D), -Math.cos(p * D) * Math.cos(t * D)); }
+
+/** Where it points: [right, up, magnification]. What a newer answer says differently is blended in, never a jump. */
+function shown(now) {
+  const f = Math.max(0, Math.min(path.length - 1, (now - t0) / 1000 / step)), i = Math.floor(f), a = path[i], b = path[i + 1] || a;
+  const k = Math.max(0, 1 - (now - t0) / BLEND_MS);
+  return a.map((v, n) => v + (b[n] - v) * (f - i) + off[n] * k);
+}
+async function ask() {
+  if (asking) return;
+  asking = true;
+  try {
+    const d = await (await fetch('/cover/' + id, { cache: 'no-store' })).json(), now = performance.now();
+    const was = path.length && !fresh ? shown(now) : null;
+    if (d.path.length) {
+      path = d.path.map(([p, t, x]) => [p, t, x || 1]); step = d.step; t0 = now; fresh = false;
+      off = was ? was.map((v, n) => v - path[0][n]) : [0, 0, 0];
+    } else if (!path.length) path = [[d.to[0], d.to[1], d.to[2] || 1]];
+    to = [d.to[0], d.to[1], d.to[2] || 1];
+    document.getElementById('n').textContent = d.name;
+    if (d.still && d.still !== still) { still = d.still; new T.TextureLoader().load('/still/' + still, x => { x.colorSpace = T.SRGBColorSpace; photo.material.map = x; photo.material.color.set(0xffffff); photo.material.needsUpdate = true; }); }
+  } catch (e) { /* the program is away: it stands */ }
+  asking = false;
+}
+// seen again: straight to where the camera points now
+const seen = () => { fresh = true; ask(); };
+addEventListener('obsSourceActiveChanged', seen); addEventListener('obsSourceVisibleChanged', seen);
+document.addEventListener('visibilitychange', seen);
+await ask(); setInterval(() => { if (!document.hidden) ask(); }, ASK_MS);
+
+function draw(now) {
+  requestAnimationFrame(draw);
+  const w = innerWidth, h = innerHeight;
+  if (r.domElement.width !== w || r.domElement.height !== h) { r.setSize(w, h, false); view.aspect = w / h; view.setViewOffset(w, h, 0, h * 0.07, w, h); }
+  if (!to) return r.render(scene, view);
+  const [p, up, x] = shown(now), t = 3 + up, t1 = 3 + to[1], hw = half(x), there = Math.abs(p - to[0]) < 0.3 && Math.abs(t - t1) < 0.3 && Math.abs(hw - half(to[2])) < 0.4;
+  window.drawn = { right: p, up, zoom: x, there };                                  // for the tests
+  rig.set(p, t, close(x));
+  rig.tally.material.color.set(there ? 0xff3040 : 0x5a2026);
+  scene.updateMatrixWorld();
+  const eye = rig.eye.getWorldPosition(new T.Vector3());
+  const f = dir(p, t), right = new T.Vector3().crossVectors(f, new T.Vector3(0, 1, 0)).normalize(), upv = new T.Vector3().crossVectors(right, f);
+  const W = DIST * Math.tan(hw * D), H = W * 9 / 16, c = eye.clone().addScaledVector(f, DIST);
+  const q = [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([a, b]) => c.clone().addScaledVector(right, a * W).addScaledVector(upv, b * H));
+  coneGeo.attributes.position.array.set([eye, ...q].flatMap(v => v.toArray())); coneGeo.attributes.position.needsUpdate = true;
+  edges.geometry.setFromPoints([eye, q[0], eye, q[1], eye, q[2], eye, q[3], q[0], q[1], q[1], q[2], q[2], q[3], q[3], q[0]]);
+  // the shot's frame stands where the lens will point
+  rig.set(to[0], t1, close(to[2])); scene.updateMatrixWorld();
+  const e1 = rig.eye.getWorldPosition(new T.Vector3()), W1 = DIST * Math.tan(half(to[2]) * D);
+  card.position.copy(e1).addScaledVector(dir(to[0], t1), DIST + 0.02); card.lookAt(e1);
+  photo.scale.set(2 * W1, 2 * W1 * 9 / 16, 1); rim.scale.set(2 * W1 + 0.05, 2 * W1 * 9 / 16 + 0.05, 1);
+  rim.material.color.set(there ? 0xf26b21 : 0x5b6675);
+  rig.set(p, t, close(x));
+  r.render(scene, view);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

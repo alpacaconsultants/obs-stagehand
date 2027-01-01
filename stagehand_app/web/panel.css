@@ -1,0 +1,155 @@
+/* The panel, step by step: one thing on the screen, its button always at the same place at the bottom. For the width of a
+   dock in OBS (from 260 px), on smart_tracker/web/style.css. */
+body { display: flex; flex-direction: column; min-width: 240px; font-size: 14px; }
+header { flex: none; height: 46px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: var(--s1); }
+header h1 { flex: 1; margin: 0; font-size: 15px; font-weight: 700; color: var(--white); white-space: nowrap; overflow: hidden; }
+#gear button { width: 34px; height: 34px; padding: 0; display: grid; place-items: center; background: none; color: var(--muted); }
+#gear button:hover { color: var(--white); background: var(--s2); }
+#stop { flex: none; width: auto; height: 34px; min-width: 92px; padding: 0 12px; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+#stop .pb { margin: 0 0 0 8px; }
+main { flex: 1; min-height: 0; overflow: hidden auto; padding: 12px 12px 8px; }
+section:empty, footer:empty { display: none; }
+p { margin: 0 0 10px; }
+h2 { margin: 0 0 6px; font-size: 19px; line-height: 1.25; font-weight: 700; color: var(--white); overflow-wrap: anywhere; }
+h3 { margin: 18px 0 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+svg { display: block; }
+
+/* the step: which one of five */
+.count { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+.count i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; background: var(--line3); margin-right: 3px; vertical-align: 2px; }
+.count i.got { background: var(--ok); } .count i.now { background: var(--or); }
+.count span { margin-left: 5px; }
+.say { color: var(--ink2); }
+.art { width: 100%; max-width: 280px; margin: 6px auto 10px; }
+.art text { font: 600 10px var(--sans); fill: var(--ink2); }
+.qr { display: block; width: min(100%, 226px, calc(100vh - 318px)); min-width: 150px; margin: 4px auto 10px; border-radius: 2px; }
+.addr { text-align: center; color: var(--white); font-weight: 600; overflow-wrap: anywhere; }
+.yes { display: grid; place-items: center; height: 120px; font-size: 17px; font-weight: 600; color: var(--ok); background: var(--s2); border-radius: 2px; }
+.yes.big { font-size: 56px; }
+
+/* the foot: back, the other way, the one next thing */
+footer { flex: none; display: flex; gap: 8px; padding: 10px 12px 12px; background: var(--s1); }
+footer button { height: 46px; padding: 0 10px; font-size: 15px; min-width: 0; display: flex; align-items: center; justify-content: center; }
+footer button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+footer .backarrow { flex: none; width: 38px; padding: 0; }
+footer .main { flex: 1.6 1 0; }
+footer .second { flex: 0 0 auto; font-size: 14px; padding: 0 13px; }
+footer .pb { margin: 0 0 0 8px; }
+.wait { flex: 1.5 1 0; display: flex; align-items: center; justify-content: center; min-height: 46px; gap: 9px; color: var(--ink2); font-size: 14px; }
+.wait::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--or); animation: beat 1.2s infinite alternate; }
+@keyframes beat { to { opacity: .2; } }
+
+/* the last line of the page, at every step */
+#tutorial { flex: none; margin: 0; padding: 4px 12px 8px; text-align: center; font-size: 12.5px; line-height: 16px; }
+#tutorial a { color: var(--muted); text-decoration: none; }
+#tutorial a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+#tutorial a:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+
+/* which camera */
+#body .lab:first-child, #conn .lab { margin-top: 0; }
+#body .list.compact .item .sub { display: inline; margin-left: 8px; }
+#body > .err { margin: 10px 0 0; font-size: 13px; }
+.say b { color: var(--white); overflow-wrap: anywhere; }
+
+/* aiming */
+.aim { display: grid; grid-template-columns: 1fr auto; gap: 14px; margin: 8px 0 10px; align-items: center; }
+.cross { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 42px); gap: 3px; max-width: 210px; }
+.cross button, .lens button { padding: 0; display: grid; place-items: center; font-size: 17px; touch-action: none; user-select: none; }
+.cross button:nth-child(1) { grid-area: 1 / 2; } .cross button:nth-child(2) { grid-area: 2 / 1; }
+.cross button:nth-child(3) { grid-area: 2 / 3; } .cross button:nth-child(4) { grid-area: 3 / 2; }
+.lens { display: grid; grid-template-rows: 48px auto 48px; width: 66px; text-align: center; gap: 3px; }
+.lens span { font-size: 12.5px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+button.held { background: var(--or) !important; color: var(--white); }
+
+/* one line that says what is missing, with the way to put it right */
+.miss { display: flex; align-items: center; gap: 8px; background: var(--s2); border-left: 2px solid var(--amb); padding: 7px 8px 7px 10px; margin-bottom: 10px; font-size: 13.5px; color: var(--ink2); }
+.miss.calm { border-color: var(--line3); }
+.miss span { flex: 1; min-width: 0; }
+.miss button { flex: none; font-size: 13px; padding: 5px 9px; background: var(--line3); }
+
+/* a name for the new scene */
+#name { font-size: 16px; padding: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 14px; }
+.chips button { font-size: 13.5px; padding: 5px 11px; }
+
+/* the safe zone while it is set */
+.edges li { gap: 6px; white-space: nowrap; }
+.diag { width: 42%; min-width: 106px; max-width: 150px; }
+#live .mono { font-size: 12.5px; margin: 0 0 4px; }
+
+/* line up */
+.pic { position: relative; aspect-ratio: 16 / 9; background: var(--deep); overflow: hidden; display: grid; place-items: center; color: var(--muted); font-size: 13px; text-align: center; }
+.pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pic img.over { opacity: .5; }
+
+/* the working view */
+.nm { font-size: 19px; font-weight: 700; color: var(--white); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st { margin: 1px 0 8px; color: var(--muted); min-height: 20px; }
+.st.go { color: var(--or2); font-weight: 600; } .st.ok { color: var(--ok); } .st.bad { color: var(--amb); }
+main #save { width: 100%; height: 44px; font-size: 16px; display: flex; align-items: center; justify-content: center; padding: 0 10px; }
+main #save span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+main #save .pb { margin: 0 0 0 8px; }
+.links { margin: 5px 0 0 -6px; min-height: 24px; }
+.sc { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; align-items: center; padding: 5px 6px 5px 6px; border-left: 3px solid transparent; }
+.sc.cur { margin: 0; padding-top: 5px; border-top: 0; border-color: var(--or); background: var(--s1); }
+.sc { position: relative; }
+.sc b button { all: unset; cursor: pointer; }
+.sc b button::after { content: ''; position: absolute; inset: 0; }       /* the whole row is the button; the list in it lies above */
+.sc b button:hover:not(:disabled) { background: none; } @media (hover: hover) { .sc:hover { background: var(--s1); } }
+.sc b button:active::after { background: #ffffff14; }
+.sc b button:focus-visible::after { outline: 2px solid var(--or); outline-offset: -2px; }
+.sc select { position: relative; z-index: 1; }
+.sc .pic { width: 72px; font-size: 11px; }
+.sc b { display: block; color: var(--white); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc b i { font: 600 10.5px/1 var(--sans); color: var(--white); background: var(--stop); border-radius: 2px; padding: 2px 5px; margin-left: 6px; vertical-align: 2px; }
+.sc select { max-width: 100%; padding: 1px 2px 1px 0; font-size: 12.5px; color: var(--muted); background: none; border-color: transparent; }
+.sc option { background: var(--s2); color: var(--white); }
+.out { display: block; font-size: 12.5px; color: var(--amb); }
+.more { width: 100%; margin-top: 8px; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-bottom: 8px; }
+.seg button { padding: 9px 2px; font-size: 13.5px; }
+.seg button.on { background: var(--white); color: #10151b; font-weight: 600; }
+
+/* settings */
+.set { display: grid; grid-template-columns: minmax(0, 1fr) 104px; gap: 10px; align-items: center; min-height: 56px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.set:last-child { border: 0; }
+.set b { display: block; color: var(--white); }
+.set span { display: block; font-size: 13px; color: var(--muted); }
+.set button { padding: 6px 4px; font-size: 13.5px; }
+.set select { width: 100%; padding: 5px 4px; font-size: 13px; }
+.set input { width: 100%; accent-color: var(--or); }
+
+#toast { position: fixed; left: 12px; right: 12px; bottom: 106px; background: var(--white); color: #10151b; padding: 9px 14px; border-radius: 2px; font-weight: 500; z-index: 20; pointer-events: none; }
+#toast.bad { background: var(--amb); }
+#gone { position: fixed; inset: 0; background: #0d1117f2; display: grid; place-items: center; z-index: 30; text-align: center; color: var(--ink2); padding: 20px; }
+#gone b { display: block; font-size: 17px; color: var(--white); margin-bottom: 6px; }
+[hidden] { display: none !important; }
+
+/* the drawings: the camera turns from one shot to the other */
+.turn { transform-box: view-box; transform-origin: 120px 104px; animation: turn 5s infinite ease-in-out; }
+.shot1 { animation: lit 5s infinite; } .shot2 { animation: lit 5s -2.5s infinite; }
+@keyframes turn { 0%, 38% { transform: rotate(-38deg); } 50%, 88% { transform: rotate(38deg); } 100% { transform: rotate(-38deg); } }
+@keyframes lit { 0%, 38% { stroke: #f26b21; } 46%, 92% { stroke: #2c343f; } 100% { stroke: #f26b21; } }
+@media (prefers-reduced-motion: reduce) { .turn, .shot1, .shot2, .wait::before { animation: none; } .turn { transform: rotate(-38deg); } .shot1 { stroke: #f26b21; } }
+
+/* a narrow dock */
+@media (max-width: 299px) {
+  #stop kbd { display: none; } #stop { min-width: 78px; }
+  footer .main { font-size: 13.5px; padding: 0 4px; } footer .second { font-size: 13px; padding: 0 7px; }
+}
+
+/* a phone: larger things to press, no keys to speak of; nothing zooms, gets selected or pulls the page along */
+body { height: 100dvh; }
+@media (pointer: coarse) {
+  html, body { overscroll-behavior: none; }
+  body { touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  input[type=text], .addr { user-select: text; -webkit-user-select: text; }
+  main { overscroll-behavior: contain; }
+  #stop kbd, .keys { display: none; }
+  #tutorial { padding: 0 12px 2px; } #tutorial a { display: inline-block; padding: 9px 12px; }
+  header { height: 60px; } #stop { height: 46px; min-width: 120px; } #gear button { width: 46px; height: 46px; }
+  .cross { grid-template-rows: repeat(3, 56px); max-width: none; } .lens { grid-template-rows: 64px auto 64px; width: 84px; }
+  main #save { height: 50px; } .more, .seg button { min-height: 46px; } .links button, .miss button, .set button, .set select, .chips button { min-height: 40px; }
+  .sc { grid-template-columns: 96px minmax(0, 1fr); min-height: 70px; padding: 8px 6px; } .sc .pic { width: 96px; } .sc b { font-size: 16px; }
+  .sc select { min-height: 32px; font-size: 13.5px; }
+}

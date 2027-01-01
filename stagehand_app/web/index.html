@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Stagehand</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header><h1>Stagehand</h1><span id="gear"></span><button id="stop" class="danger">Stop</button></header>
+<main>
+  <section id="top"></section>
+  <section id="live"></section>
+  <section id="body"></section>
+</main>
+<footer id="foot"></footer>
+<p id="tutorial"><a href="https://youtu.be/PS-hAOnVvqY" target="_blank" rel="noopener">Watch the tutorial</a></p>
+<div id="hold" hidden></div>
+<div id="toast" role="status" hidden></div>
+<div id="gone" hidden><div><b>Stagehand is not running</b>Start it in the Terminal. This panel comes back by itself.</div></div>
+<script src="pad.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>

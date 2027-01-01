@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8"><title>Phone</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}
+video.bars{object-fit:contain}</style>
+<script>
+'use strict';
+// This end of the link to the phone (phone.py). In OBS it shows the picture, and never anything else: no message, no code. With
+// ?wait it is a hidden frame in the panel, which holds the link until OBS has the picture. Nothing here waits for a timer
+// while a phone is there: OBS slows them down when the scene is not on air.
+const wait = new URLSearchParams(location.search).has('wait'), sleep = ms => new Promise(r => setTimeout(r, ms));
+let fresh = true, ws = null, pc = null, dc = null, sid = '', pinged = 0;
+const tell = d => { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ sid, ...d })); };
+function fastStart(sdp) {        // start near 4 Mb/s, not at 300 kb/s
+  return sdp.split('\r\n').map(l => /^a=fmtp:.*(profile-level-id|max-fs|max-fr)/.test(l) ? l + ';x-google-start-bitrate=3000;x-google-min-bitrate=1000;x-google-max-bitrate=4000' : l).join('\r\n');
+}
+function ping() {           // without it the phone thinks we are gone
+  if (Date.now() - pinged < 900 || !dc || dc.readyState !== 'open') return;
+  pinged = Date.now(); dc.send(JSON.stringify({ t: 'ping', id: 1, lt: pinged / 1000 }));
+}
+function show(stream) {     // the last picture stays until the new one is there
+  const v = document.createElement('video');
+  v.muted = v.autoplay = v.playsInline = true; v.style.visibility = 'hidden';
+  const fit = () => v.classList.toggle('bars', (v.videoWidth > v.videoHeight) !== (innerWidth > innerHeight));   // held the other way: all of it, with bars
+  v.onresize = fit;
+  v.onloadeddata = () => { fit(); v.style.visibility = ''; document.querySelectorAll('video').forEach(o => { if (o !== v) o.remove(); }); };
+  v.srcObject = stream; document.body.append(v); v.play().catch(() => {});
+}
+function leave() { if (pc) pc.close(); pc = dc = null; sid = ''; }
+async function answer(o) {
+  leave(); sid = o.sid;
+  const p = pc = new RTCPeerConnection({ iceServers: [] });
+  p.ontrack = e => { try { e.receiver.playoutDelayHint = 0; } catch (_) { /* fine */ } if (!wait) show(new MediaStream([e.track])); };
+  p.ondatachannel = e => {
+    const c = dc = e.channel; pinged = 0;
+    c.onopen = ping; ping();
+    c.onmessage = x => { if (c !== dc) return; ping(); const m = JSON.parse(x.data); if (/^(zoom|stats|hidden)$/.test(m.t)) tell({ phone: m }); };
+  };
+  await p.setRemoteDescription({ type: 'offer', sdp: o.sdp });
+  await p.setLocalDescription(await p.createAnswer());
+  if (p.iceGatheringState !== 'complete') await Promise.race([sleep(3000), new Promise(r => { p.onicegatheringstatechange = () => { if (p.iceGatheringState === 'complete') r(); }; })]);
+  if (p === pc) tell({ sdp: fastStart(p.localDescription.sdp) });
+}
+function link() {           // to the program; when it is started again, the picture has gone on meanwhile
+  ws = new WebSocket(`ws://${location.host}/phone/link${wait ? '?wait' : ''}`);
+  ws.onopen = () => { tell({ hello: 1, new: fresh }); fresh = false; };
+  ws.onmessage = e => {
+    const d = JSON.parse(e.data);
+    if (d.do === 'answer') answer(d).catch(() => {});
+    else if (d.do === 'leave') leave();
+    else if (d.do === 'zoom' && dc && dc.readyState === 'open') dc.send(JSON.stringify({ t: 'zoom', z: d.z }));
+  };
+  ws.onclose = () => setTimeout(link, 1000);
+}
+addEventListener('pagehide', leave);         // the phone hears it at once, not after 3 s
+document.addEventListener('visibilitychange', () => { if (!document.hidden) document.querySelectorAll('video').forEach(v => v.play().catch(() => {})); });
+document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', link) : link();
+</script>

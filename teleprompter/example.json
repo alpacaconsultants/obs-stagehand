@@ -1,0 +1,14 @@
+{
+  "title": "Example: one camera, three shots",
+  "parts": [
+    { "camera": "Wide" },
+    { "say": "This looks like a studio with three cameras. There is only one." },
+    { "do": "Point at the camera", "say": "It sits on a motorised head, and it moves by itself." },
+    { "camera": "Close-up" },
+    { "say": "I change the scene in OBS, and the camera turns, tilts and zooms to the shot I saved for it." },
+    { "say": "You didn't see it move. A picture of the next shot covers the way there." },
+    { "camera": "Product", "do": "Pick up the cup and turn it slowly", "seconds": 6 },
+    { "say": "And when I want to show you something, it is already there." },
+    { "camera": "Wide", "say": "One camera. Every angle." }
+  ]
+}

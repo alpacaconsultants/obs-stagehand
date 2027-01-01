@@ -1,0 +1,9 @@
+# What Stagehand needs. ./stagehand installs these into .stagehand-env.
+edelkrone==0.1.7
+simpleobsws==1.4.3
+numpy>=2.0,<3
+opencv-python-headless>=4.10
+fastapi==0.170.8
+uvicorn==0.58.0
+httpx==0.29.0
+segno==1.6.6

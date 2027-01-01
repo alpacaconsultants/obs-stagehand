@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Stagehand: one camera that looks like three (stagehand_app/README.md).
+#   ./stagehand start --sim   try it in a simulated room, no hardware
+#   ./stagehand start         with your head, zoom and OBS
+#   ./stagehand status | stop
+#   ./stagehand check         are the teleprompter scripts right?
+set -euo pipefail
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$DIR"
+# A program that crashed or was killed cannot take its covers off in OBS: this does it then.
+go() {
+  "$1" -m stagehand_app "${@:2}" & PID=$!
+  trap 'kill -INT "$PID" 2>/dev/null' INT TERM HUP
+  while kill -0 "$PID" 2>/dev/null; do wait "$PID" && CODE=0 || CODE=$?; done
+  if [ "$CODE" -gt 3 ]; then "$1" -m stagehand_app uncover && echo "The covers in OBS were taken off." >&2; fi
+  exit "$CODE"
+}
+if [ -n "${STAGEHAND_PYTHON:-}" ]; then go "$STAGEHAND_PYTHON" "$@"; fi
+ENV="$DIR/.stagehand-env"      # its own small environment: nothing else on the Mac is changed
+WANT="$(shasum -a 256 "$DIR/stagehand_app/requirements.txt" | cut -d ' ' -f 1)"
+if [ "$(cat "$ENV/installed" 2>/dev/null)" != "$WANT" ]; then
+  for p in python3.11 python3.12 python3.13 python3; do
+    if command -v "$p" >/dev/null && "$p" -c 'import sys; sys.exit(not ((3, 11) <= sys.version_info[:2] <= (3, 13)))' 2>/dev/null; then PY="$p"; break; fi
+  done
+  if [ -z "${PY:-}" ]; then
+    cat >&2 <<'TEXT'
+Stagehand needs Python 3.11, 3.12 or 3.13, and none was found. Python 3.14 and newer don't work yet.
+Install Python 3.13, then start Stagehand again. Either:
+  - from https://www.python.org/downloads/macos/ (choose a 3.13 version, not the newest one), or
+  - with Homebrew: brew install python@3.13
+TEXT
+    exit 1
+  fi
+  echo "First start: installing into .stagehand-env (about a minute) ..."
+  # an older or half-made one goes first; Finder may put a .DS_Store back while it is deleted, so more than one try
+  for _ in 1 2 3 4 5; do rm -rf "$ENV" 2>/dev/null && break; sleep 0.5; done
+  "$PY" -m venv --clear "$ENV"
+  # ready-made packages only for these two: on an older macOS pip would else try to compile the newest OpenCV, for very long
+  "$ENV/bin/pip" install --only-binary opencv-python-headless,numpy --quiet --disable-pip-version-check -r "$DIR/stagehand_app/requirements.txt"
+  echo "$WANT" > "$ENV/installed"
+fi
+go "$ENV/bin/python" "$@"
