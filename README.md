@@ -10,6 +10,8 @@ The app is called **Stagehand**. It runs on a Mac, beside OBS.
 
 Watch the video: [Stagehand | my automatic camera crew for OBS and edelkrone](https://youtu.be/PS-hAOnVvqY)
 
+Using an AI agent? Have it read [AGENTS.md](AGENTS.md) first: it can set Stagehand up with you, run it without the panel and write your scripts.
+
 ## What you need
 
 - A **Mac** with Bluetooth. It doesn't run on Windows.
